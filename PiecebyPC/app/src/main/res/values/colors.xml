@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ui_bg">#F5F5F5</color>
+    <color name="text_black">#000000</color>
+    <color name="text_white">#F5F5F5</color>
+    <color name="top_pick_text_dark_blue">#1C1C2E</color>
+    <color name="top_pick_bg_grey">#E8E8E8</color>
+    <color name="light_accent">#A7C7E7</color>
+    <color name="top_pick_bg_dark_blue_border">#1C1C2E</color>
+    <color name="category_bg_dark_blue">#1C1C2E</color>
+    <color name="nav_tile_dark_bg">#1C1C2E</color>
+    <color name="bottom_nav_bg">#111111</color>
+    <color name="bottom_nav_active">#6FAFEF</color>
+    <color name="bottom_nav_inactive">#FFFFFF</color>
+    <color name="pink">#FF4081</color>
+    <color name="compat_pass_dot">#4CAF50</color>
+    <color name="compat_fail_dot">#F44336</color>
+    <color name="compat_pass_row">#2E7D32</color>
+    <color name="compat_fail_row">#C62828</color>
+    <color name="compat_neutral">#AAAAAA</color>
+    <color name="amd_brand_red">#E05A5A</color>
+</resources>

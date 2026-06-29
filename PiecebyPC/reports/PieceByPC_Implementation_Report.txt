@@ -1,0 +1,60 @@
+Piece by PC
+We built a native Android app that lets users browse PC parts, compare them, and check if they actually work together. We wrote it in Java using Android Studio and hooked it up to a Firebase Firestore database.
+
+We focused heavily on reusing code split our app into clear extensions: 
+Activities handle the screen, Adapters handle lists, Managers deal with the database, and Models represent the actual hardware.
+
+How We Managed Data:
+
+ Instead of trying to send a massive, heavy chunk of data (like an entire CPU object with all its specs and images) from one screen to the next, we just pass the Product's ID. When the new screen opens, it asks our central database manager for the freshest info using that ID. This keeps the app fast and prevents weird bugs where outdated info gets stuck on the screen.
+
+Our Database Setup
+We kept Firestore really simple. Instead of creating a complicated web of nested folders for different parts, we just used one big products collection.
+
+In the Java code, we made a base Product class to handle the common stuff every part has (like name, price, and images). Then, we created specific versions of it—like CPU or PSU—to hold specific details, like socket types or wattage.
+
+To connect the two, we wrote a central piece of code called toProduct(). Whenever we pull a part from Firestore, this code looks at the "category" label and automatically turns it into the right type of Java object. If it sees a category it doesn’t recognize, it safely defaults to a basic Product so the app doesn't crash.
+
+How the Main Features Actually Work
+We have a "Top Picks" carousel on the home page. Every time a user taps a product, we bump up a "view count" number in the database. The carousel automatically updates to show the items with the highest views.
+
+Browsing Lists: Instead of building four different screens for CPUs, GPUs, Motherboards, and PSUs, we just built one flexible list screen. When you tap a category, the screen adjusts its filters (e.g., showing wattage tiers for PSUs or AMD/Intel filters for CPUs) and updates the list using the same reusable code.
+
+Product Details: The details page reads the database and builds a spec table on the fly. We also used ViewPager2 and Glide to let users smoothly swipe through high-res product images.
+
+Search & Compare: We built one search screen that does three different jobs. You can use it to just search normally, or you can use it to pick parts for the Compare and Compatibility tabs. If you're using it for the Compare tab, it locks your search to make sure you pick two items from the same category, and then slaps their specs side-by-side in a table.
+
+Checking Compatibility: To figure out if parts fit together, we kept the heavy math out of the user interface and put it in a dedicated CompatibilityChecker. It cross-references the text for CPU and Motherboard sockets, and calculates if your power supply has enough juice (adding a 30% safety buffer to the total power draw just to be safe).
+
+Changes from Our Original Plan
+As we actually sat down to code this, we realized some of our original plans were too complicated, so we pivoted:
+
+We originally planned to use a bunch of strict Java interfaces, but we realized our base Product class did the job perfectly on its own. Getting rid of the interfaces made the code much cleaner.
+
+Simple wish list: Instead of forcing users to create an account and log in to save items to the database, we built a memory-based Wishlist. It temporarily saves the items you "heart" directly to the phone's memory while you're browsing.
+
+Handling Landscape Mode: We realized early on that rotating the phone broke some screens. We fixed this by wrapping our layouts in NestedScrollView and setting flexible width limits so the app still looks great and works perfectly when held sideways.
+
+
+Changes from Design Document
+- User Interface (UI)
+- Several UI improvements were made during development to improve usability, consistency, and adherence to Material Design principles.
+- The colour scheme was refined across the entire application to provide a more consistent theme and user experience.
+- The Compatibility page was redesigned. Large result cards were replaced with smaller buttons to create a cleaner and more modern interface consistent with the rest of the application.
+- A Clear All button was added to improve user convenience when selecting components.
+- Compatibility results now use red and green button colours to clearly indicate incompatibility or compatibility, replacing the smaller cross and tick icons used in the original design.
+- Compatibility checks now provide detailed explanations for successful or failed compatibility results, such as CPU socket matching (e.g., AM4 vs AM4) and PSU wattage requirements for graphics cards.
+- The Details and Compare pages display specifications using a table layout, improving readability and making component comparisons easier.
+- The Compare page was enhanced with a side-by-side comparison layout that combines product images and specification tables for more effective comparison.
+Backend
+- The original design proposed a custom navigation bar implementation. During development, this was replaced with Android Studio's built-in - Navigation Component system, providing a more maintainable structure and improved navigation management.
+Activities
+- Additional sub-activities were introduced during development to support reusable UI components.
+- Horizontal RecyclerView implementations were initially developed separately before being integrated into multiple activity pages.
+- Product row activities were created to manage the compact product display format and were later reused within list-based views throughout   the application.
+Adapters
+- The six adapters proposed in the design document were implemented as originally planned, with no major architectural changes required.
+Managers
+- The three manager classes defined in the design document were fully implemented and retained their original responsibilities and behaviours without modification.
+Interfaces
+- The two interface classes (ICompatibilityCheckable and IProductDisplay) served no/minimal purpose in the final implementation, so were removed.

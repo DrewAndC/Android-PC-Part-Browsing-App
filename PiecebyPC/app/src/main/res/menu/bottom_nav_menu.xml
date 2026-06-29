@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:contentDescription="@string/home_desc"
+        android:icon="@drawable/ic_home_outline"
+        android:title="@string/home_desc" />
+
+    <item
+        android:id="@+id/nav_wishlist"
+        android:contentDescription="@string/fav_desc"
+        android:icon="@drawable/ic_heart_white_outline"
+        android:title="@string/fav_desc" />
+
+    <item
+        android:id="@+id/nav_compare"
+        android:contentDescription="@string/swap_desc"
+        android:icon="@drawable/ic_swap_horiz"
+        android:title="@string/swap_desc" />
+
+    <item
+        android:id="@+id/nav_compatibility"
+        android:contentDescription="@string/list_desc"
+        android:icon="@drawable/ic_view_list"
+        android:title="@string/list_desc" />
+
+    <item
+        android:id="@+id/nav_search"
+        android:contentDescription="@string/search_desc"
+        android:icon="@drawable/ic_search"
+        android:title="@string/search_desc" />
+</menu>

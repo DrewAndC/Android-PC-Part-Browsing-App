@@ -1,0 +1,26 @@
+# Android / Gradle generated files
+**/.gradle/
+**/build/
+**/captures/
+**/.externalNativeBuild/
+**/.cxx/
+
+# Android Studio local workspace files
+**/.idea/workspace.xml
+**/.idea/caches/
+**/.idea/libraries/
+**/.idea/modules.xml
+**/.idea/navEditor.xml
+**/.idea/assetWizardSettings.xml
+
+# Local machine configuration
+**/local.properties
+*.iml
+
+# Packaged app outputs
+*.apk
+*.aab
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

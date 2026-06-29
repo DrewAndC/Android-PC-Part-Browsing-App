@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "7329185117",
+    "project_id": "pc-part-select",
+    "storage_bucket": "pc-part-select.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:7329185117:android:2b7f1446e942acb1623cb4",
+        "android_client_info": {
+          "package_name": "com.group4.piecebypc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDowiUkBTKxBfV9ryq4STuhYO0OjU1XWsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
